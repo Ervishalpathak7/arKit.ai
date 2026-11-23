@@ -14,6 +14,7 @@ class LlmConfig {
     @Bean
     RestClient anthropicRestClient(@Value("${llm.api-key}") String apikey) {
         var factory = new JdkClientHttpRequestFactory();
+        System.out.println("Anthropic API Key: " + apikey);
         factory.setReadTimeout(Duration.ofSeconds(60));
 
         return RestClient.builder()

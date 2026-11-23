@@ -1,6 +1,7 @@
 package com.arkit.api.llm;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -51,7 +52,17 @@ class AnthropicLlmClient implements LlmClient {
         if (response == null || response.content() == null || response.content().isEmpty()) {
             throw new LlmResponseException("Model returned no content");
         }
-        return response.content().get(0).text();
+
+        String text = response.content().stream()
+                .filter(b -> b != null && "text".equals(b.type()))
+                .map(b -> b.text())
+                .collect(Collectors.joining());
+
+        if (text.isBlank()) {
+            throw new LlmResponseException("No text block in response, stop_reason=");
+        }
+
+        return text;
 
     }
 

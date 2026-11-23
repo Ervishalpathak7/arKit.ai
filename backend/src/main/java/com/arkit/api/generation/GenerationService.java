@@ -43,6 +43,7 @@ public class GenerationService {
 
         String response = llmClient.generate(systemPrompt, description);
         ArchitectureGraph validated = validator.validate(parser.parse(response));
+        System.out.println("Validated Architecture: " + validated);
         Generation generation = new Generation(description, hashDescription, validated);
         try {
             return repository.save(generation);
