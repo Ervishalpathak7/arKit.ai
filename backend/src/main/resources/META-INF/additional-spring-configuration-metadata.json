@@ -1,14 +1,17 @@
-{
-  "properties": [
-    {
-      "name": "llm.model",
-      "type": "java.lang.String",
-      "description": "model name "
-    },
-    {
-      "name": "llm.api-key",
-      "type": "java.lang.String",
-      "description": "llm api-key"
-    }
-  ]
-}
+{"properties": [
+  {
+    "name": "llm.model",
+    "type": "java.lang.String",
+    "description": "model name "
+  },
+  {
+    "name": "llm.api-key",
+    "type": "java.lang.String",
+    "description": "llm api-key"
+  },
+  {
+    "name": "ratelimit.max-request",
+    "type": "java.lang.String",
+    "description": "A description for 'ratelimit.max-request'"
+  }
+]}
