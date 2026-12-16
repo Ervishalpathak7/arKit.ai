@@ -42,6 +42,7 @@ jobs:
       - uses: docker/build-push-action@v6
         name: "Build & Push Image"
         with:
+          platforms: linux/amd64,linux/arm64
           context: ./backend
           push: true
           tags: |
