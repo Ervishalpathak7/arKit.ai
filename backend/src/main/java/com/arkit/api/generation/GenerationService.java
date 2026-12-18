@@ -6,6 +6,8 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Optional;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -23,6 +25,8 @@ public class GenerationService {
     private final LlmClient llmClient;
     private final String systemPrompt;
     private final GenerationRepository repository;
+    private static final Logger log = LoggerFactory.getLogger(GenerationService.class);
+
 
     GenerationService(GraphValidator validator, ArchitectureParser parser, LlmClient llmClient,
             GenerationRepository repository,
@@ -46,7 +50,9 @@ public class GenerationService {
         System.out.println("Validated Architecture: " + validated);
         Generation generation = new Generation(description, hashDescription, validated);
         try {
-            return repository.save(generation);
+            Generation saved = repository.save(generation);
+            log.info("Saved generation with ID: " + saved.getId());
+            return saved;
         } catch (DataIntegrityViolationException e) {
             return repository.findByDescriptionHash(hashDescription).orElseThrow();
         }
